@@ -6,6 +6,7 @@ REPO=https://repo-default.voidlinux.org/current
 INC=/tmp/include
 
 xbps-install -Syu -R "$REPO" xbps
+xbps-install -yu -R "$REPO"   # update the whole container (libstdc++ etc.)
 xbps-install -Sy -R "$REPO" base-devel git cmake shaderc glslang SPIRV-Headers \
   Vulkan-Headers vulkan-loader-devel openssl-devel nodejs
 

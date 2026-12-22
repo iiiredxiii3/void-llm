@@ -1,0 +1,22 @@
+name: build-void-llm-iso
+on:
+  workflow_dispatch:
+  push:
+    paths: ["build.sh", ".github/workflows/build.yml"]
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build ISO
+        run: |
+          docker run --rm --privileged -v /dev:/dev -v "$PWD:/work" -w /work \
+            ghcr.io/void-linux/void-mklive:latest bash /work/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: void-llm-iso
+          path: out/*
+          compression-level: 0
+          if-no-files-found: error
